@@ -1,0 +1,21 @@
+# Lefthook configuration for git hooks
+# Install: npm install -D lefthook && npx lefthook install
+
+pre-commit:
+  parallel: true
+  commands:
+    lint:
+      glob: "*.{js,ts,jsx,tsx}"
+      run: npm run lint
+    type-check:
+      glob: "*.{ts,tsx}"
+      run: npm run type-check
+    format:
+      glob: "*.{js,ts,jsx,tsx,json,css,md}"
+      run: npm run format
+
+pre-push:
+  parallel: true
+  commands:
+    test:
+      run: npm run test
